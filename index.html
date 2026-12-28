@@ -447,52 +447,6 @@
   </div>
 
   <div class="project">
-    <h3>Canine distemper virus: phylodynamics of a wildlife-maintained lineage</h3>
-    <p class="status">Core analysis complete &middot; 2025 &ndash; 2026 &middot; MIT licensed</p>
-
-    <p class="desc">Canine distemper virus (<i>Morbillivirus canis</i>) circulates in North American carnivores, but it is not obvious whether a given wildlife lineage sustains itself or is reseeded from domestic dogs. This project tests that directly: 162 public hemagglutinin sequences collected between 1992 and 2023, 95% of them from wild hosts (mostly raccoon, with coyote, striped skunk and red fox), assigned to lineage America-2 and analysed under a Bayesian phylodynamic model with discrete host-state reconstruction.</p>
-
-    <p class="desc">The host transition rates separate cleanly in one direction. Raccoon-to-wild-canid transmission is credibly elevated and raccoon-to-domestic-dog transmission credibly depressed, and ten of thirteen well-supported host transitions on the tree begin in procyonids. The lineage is being maintained in wildlife, not topped up from dogs. As a blind check on the reconstruction, it independently recovered two captive felid clusters twenty-three years apart (a lion and a leopard around 1992, and four tigers at an Indiana rescue centre around 2015), each matching a separately published outbreak investigation, from sequence data and host labels alone.</p>
-
-    <div class="estimates">
-      <div>
-        <span class="val">1976</span>
-        <span class="hpd">95% HPD 1962 &ndash; 1985</span>
-        <span class="lab">TMRCA of the sampled lineage</span>
-      </div>
-      <div>
-        <span class="val">8.54 &times; 10<sup>&minus;4</sup></span>
-        <span class="hpd">95% HPD 6.70 &times; 10&#8315;&#8308; &ndash; 1.05 &times; 10&#8315;&#179;</span>
-        <span class="lab">Substitutions per site per year</span>
-      </div>
-      <div>
-        <span class="val">3.28</span>
-        <span class="hpd">95% HPD 1.04 &ndash; 6.31</span>
-        <span class="lab">Procyonid &harr; wild canid transition rate, against 0.12 for domestic dog &harr; procyonid</span>
-      </div>
-    </div>
-
-    <p class="caveat">Not claimed: the root state is unresolved and no inference is made about where the lineage originated. The trait model is symmetric, the locus is single, and sampling reflects surveillance effort rather than prevalence. Limitations are documented in full in the repository's methods.</p>
-
-    <dl class="spec">
-      <dt>Inference</dt>
-      <dd>BEAST 2.7.7: two chains of 10<sup>8</sup> states, HKY+&Gamma;<sub>4</sub>, uncorrelated relaxed lognormal clock, constant-size coalescent; all ESS above 500</dd>
-      <dt>Pipeline</dt>
-      <dd>Nine numbered Python scripts from GenBank retrieval through metadata curation, MAFFT alignment and IQ-TREE ML phylogeny, alignment QC, clade delineation, stratified subsampling and BEAST2 XML generation; every excluded sequence logged with a machine-readable reason</dd>
-      <dt>Viewer</dt>
-      <dd>Nextstrain community build, served in Auspice with H-domain annotation in A75/17 coordinates</dd>
-      <dt>Reproducibility</dt>
-      <dd>Pinned conda environment, deterministic subsampling, cached accession list; outputs regenerate from the accession list rather than being committed</dd>
-    </dl>
-
-    <div class="links">
-      <a href="https://nextstrain.org/community/batyanight/cdv-phylodynamics">View the phylogeny</a>
-      <a href="https://github.com/batyanight/cdv-phylodynamics">Source on GitHub</a>
-      <a href="https://doi.org/10.5281/zenodo.22182061">Zenodo DOI</a>
-    </div>
-  </div>
-
-  <div class="project">
     <h3>AssayWatch: re-checking published PCR assays against new GenBank sequences</h3>
     <p class="status">Released v0.3.0 &middot; 2026 &middot; MIT code, CC-BY-4.0 registry</p>
 
@@ -622,6 +576,52 @@
     <p class="desc">Years of sequence work can sit in Geneious exports that only Geneious opens. peekabase is meant to read them without it: a converter that turns exported documents into standard files (FASTA, GFF3, Newick, AB1 traces and plain tables), with an index that records what happened to every document, and a small viewer that opens the results in a browser on the same computer.</p>
 
     <p class="desc">The spec is written and the code is not. It is planned as plain Python with no dependencies, so the same copy runs on any machine with Python installed.</p>
+  </div>
+
+  <div class="project">
+    <h3>Canine distemper virus: phylodynamics of a wildlife-maintained lineage</h3>
+    <p class="status">Core analysis complete &middot; 2025 &ndash; 2026 &middot; MIT licensed</p>
+
+    <p class="desc">Canine distemper virus (<i>Morbillivirus canis</i>) circulates in North American carnivores, but it is not obvious whether a given wildlife lineage sustains itself or is reseeded from domestic dogs. This project tests that directly: 162 public hemagglutinin sequences collected between 1992 and 2023, 95% of them from wild hosts (mostly raccoon, with coyote, striped skunk and red fox), assigned to lineage America-2 and analysed under a Bayesian phylodynamic model with discrete host-state reconstruction.</p>
+
+    <p class="desc">The host transition rates separate cleanly in one direction. Raccoon-to-wild-canid transmission is credibly elevated and raccoon-to-domestic-dog transmission credibly depressed, and ten of thirteen well-supported host transitions on the tree begin in procyonids. The lineage is being maintained in wildlife, not topped up from dogs. As a blind check on the reconstruction, it independently recovered two captive felid clusters twenty-three years apart (a lion and a leopard around 1992, and four tigers at an Indiana rescue centre around 2015), each matching a separately published outbreak investigation, from sequence data and host labels alone.</p>
+
+    <div class="estimates">
+      <div>
+        <span class="val">1976</span>
+        <span class="hpd">95% HPD 1962 &ndash; 1985</span>
+        <span class="lab">TMRCA of the sampled lineage</span>
+      </div>
+      <div>
+        <span class="val">8.54 &times; 10<sup>&minus;4</sup></span>
+        <span class="hpd">95% HPD 6.70 &times; 10&#8315;&#8308; &ndash; 1.05 &times; 10&#8315;&#179;</span>
+        <span class="lab">Substitutions per site per year</span>
+      </div>
+      <div>
+        <span class="val">3.28</span>
+        <span class="hpd">95% HPD 1.04 &ndash; 6.31</span>
+        <span class="lab">Procyonid &harr; wild canid transition rate, against 0.12 for domestic dog &harr; procyonid</span>
+      </div>
+    </div>
+
+    <p class="caveat">Not claimed: the root state is unresolved and no inference is made about where the lineage originated. The trait model is symmetric, the locus is single, and sampling reflects surveillance effort rather than prevalence. Limitations are documented in full in the repository's methods.</p>
+
+    <dl class="spec">
+      <dt>Inference</dt>
+      <dd>BEAST 2.7.7: two chains of 10<sup>8</sup> states, HKY+&Gamma;<sub>4</sub>, uncorrelated relaxed lognormal clock, constant-size coalescent; all ESS above 500</dd>
+      <dt>Pipeline</dt>
+      <dd>Nine numbered Python scripts from GenBank retrieval through metadata curation, MAFFT alignment and IQ-TREE ML phylogeny, alignment QC, clade delineation, stratified subsampling and BEAST2 XML generation; every excluded sequence logged with a machine-readable reason</dd>
+      <dt>Viewer</dt>
+      <dd>Nextstrain community build, served in Auspice with H-domain annotation in A75/17 coordinates</dd>
+      <dt>Reproducibility</dt>
+      <dd>Pinned conda environment, deterministic subsampling, cached accession list; outputs regenerate from the accession list rather than being committed</dd>
+    </dl>
+
+    <div class="links">
+      <a href="https://nextstrain.org/community/batyanight/cdv-phylodynamics">View the phylogeny</a>
+      <a href="https://github.com/batyanight/cdv-phylodynamics">Source on GitHub</a>
+      <a href="https://doi.org/10.5281/zenodo.22182061">Zenodo DOI</a>
+    </div>
   </div>
 </section>
 
