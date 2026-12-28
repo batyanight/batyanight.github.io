@@ -176,6 +176,17 @@ class ReadCollection(unittest.TestCase):
         with self.assertRaises(LookupError):
             rn.find_collection(twice, "Reading now")
 
+    def test_name_ignores_case(self):
+        papers, _ = rn.read_collection("READING NOW", fetch=self.fake_fetch)
+        self.assertTrue(papers)
+
+    def test_names_differing_only_in_case_clash(self):
+        twice = fixture("collections.json") + [
+            {"key": "COLL0003", "data": {"name": "Reading Now"}}
+        ]
+        with self.assertRaises(LookupError):
+            rn.find_collection(twice, "reading now")
+
 
 class FreePdf(unittest.TestCase):
     def test_open_access(self):

@@ -99,8 +99,13 @@ def _paged(fetch, url: str) -> list:
 
 
 def find_collection(collections: list, name: str) -> str:
-    """The key of the collection called `name`. Refuses none or several."""
-    keys = [c["key"] for c in collections if c.get("data", {}).get("name") == name]
+    """The key of the collection called `name`, ignoring case. Refuses none or several."""
+    want = name.casefold()
+    keys = [
+        c["key"]
+        for c in collections
+        if c.get("data", {}).get("name", "").casefold() == want
+    ]
     if not keys:
         raise LookupError(f'No Zotero collection named "{name}".')
     if len(keys) > 1:
