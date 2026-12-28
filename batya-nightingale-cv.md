@@ -49,6 +49,14 @@ Thesis: songbird diet analysis by fecal metabarcoding in Acadia National Park us
 
 ## Projects
 
+### AssayWatch: re-checking published PCR assays against new GenBank sequences
+*2026 · released v0.3.0 · MIT code, CC-BY-4.0 registry*
+[Browse every assay](https://batyanight.github.io/assaywatch/assays/) · [Source](https://github.com/batyanight/assaywatch) · [DOI 10.5281/zenodo.23841793](https://doi.org/10.5281/zenodo.23841793)
+
+AssayWatch keeps a version-controlled registry of 218 published PCR and qPCR assays, each with a Crossref-confirmed DOI, screens every assay against the GenBank records of its own target, and reports predicted detection by year of deposit, so primer decay shows as a trend. First confirming case: the influenza A M1 assay of Ward 2004 was flagged as declining as of 2013, while its documented redesign (Yang 2014) stayed stable.
+
+- **Methods:** Snakemake pipeline from registry validation through GenBank retrieval, screening and scoring to a per-assay dashboard; pinned conda lock file; releases archived at Zenodo. **Limitations:** a status is a reason to look, not a verdict; 4 of 10 "declining" calls on the development set were documented failures.
+
 ### Canine distemper virus: phylodynamics of a wildlife-maintained lineage
 *2025 – 2026 · core analysis complete · MIT licensed*
 [Interactive phylogeny](https://nextstrain.org/community/batyanight/cdv-phylodynamics) · [Source](https://github.com/batyanight/cdv-phylodynamics) · [DOI 10.5281/zenodo.22182061](https://doi.org/10.5281/zenodo.22182061)
@@ -60,11 +68,6 @@ Bayesian phylodynamic analysis testing whether a North American canine distemper
 - Reconstruction independently recovered two captive felid outbreak clusters twenty-three years apart (a lion and leopard c. 1992 and four tigers at an Indiana rescue centre c. 2015), each matching a separately published outbreak investigation, from sequence and host labels alone.
 - **Methods:** BEAST 2.7.7, two chains of 10⁸ states, HKY+Γ₄, uncorrelated relaxed lognormal clock, constant-size coalescent, all ESS > 500. Nine-stage Python pipeline from GenBank retrieval through metadata curation, MAFFT alignment, IQ-TREE ML phylogeny, alignment QC, clade delineation, stratified subsampling and BEAST2 XML generation, with every excluded sequence logged with a machine-readable reason. Pinned conda environment; outputs regenerate from a cached accession list. Nextstrain community build served in Auspice.
 - **Limitations:** root state unresolved, no claim made about lineage origin; symmetric trait model; single locus; sampling reflects surveillance effort rather than prevalence.
-
-### ggbrn: R package
-*2026 · in development · not yet public*
-
-A ggplot2 extension packaging a consistent figure aesthetic: `theme_brn()`, discrete and continuous scale constructors, and a cool-to-warm eight-stop palette set with a matched dark-ground variant, usable for ordered categories and continuous fills. Built to ggplot2 extension conventions so the scales compose with the grammar rather than overriding it. Version-pinned for reproducibility across machines.
 
 ---
 
@@ -90,12 +93,13 @@ A ggplot2 extension packaging a consistent figure aesthetic: `theme_brn()`, disc
 - *Helicobacter* screening of hickatee (*Trachemys decussata*), green iguanas (*Iguana iguana*) and blue iguanas (*Cyclura lewisi*), Queen Elizabeth II Botanic Park, Grand Cayman.
 - Four-pathogen screening of southern river terrapins (*Batagur affinis*), Cambodia, and Burmese roofed turtles (*Batagur trivittata*), Myanmar.
 
-**2019**
-- Songbird diet analysis by fecal metabarcoding in Acadia National Park using MinION high-throughput sequencing (undergraduate thesis).
-
 ---
 
 ## Publications
+
+Mack ZE, Alex CE, **Nightingale BR**, Moody J, McAloose D, Seimon TA. Investigation of carditis and an associated *Helicobacter* sp. in common degus (*Octodon degus*). *Journal of Zoo and Wildlife Medicine*, 2025. [10.1638/2024-0031](https://doi.org/10.1638/2024-0031)
+
+Seimon TA, **Nightingale BR**, Delaney MA, Moore R, Alex CE, Wellehan JFX, McAloose D. A novel herpesvirus in blue penguins putatively associated with myocardial degeneration and necrosis. *Journal of Veterinary Diagnostic Investigation*, 2025. [10.1177/10406387241309859](https://doi.org/10.1177/10406387241309859)
 
 Henger CS, Straughan DJ, Xu CCY, **Nightingale BR**, Kretser HE, Burnham Curtis MK, McAloose D, Seimon TA. A new multiplex qPCR assay to detect and differentiate big cat species in the illegal wildlife trade. *Scientific Reports*, 2023. [10.1038/s41598-023-36776-z](https://doi.org/10.1038/s41598-023-36776-z)
 
@@ -131,14 +135,7 @@ Next-generation sequencing reveals trophic transfer of mercury in Acadia Nationa
 
 ---
 
-## Awards
+## Awards & Languages
 
-American Genetic Association Tuition Scholarship, 2023
-Purchase College Affiliates Award for Senior Excellence, 2018
-
----
-
-## Languages
-
-English (native)
-American Sign Language (New York metro dialect)
+American Genetic Association Tuition Scholarship, 2023 · Purchase College Affiliates Award for Senior Excellence, 2018
+English (native) · American Sign Language (New York metro dialect)

@@ -245,7 +245,13 @@
     padding:clamp(1.4rem,3vw,2.3rem);
     box-shadow:var(--shadow);
   }
-  .project.quiet{border-top:1px solid var(--rule);box-shadow:none;background:transparent;margin-top:1.6rem;}
+  .project + .project{margin-top:1.6rem;}
+  .project.quiet{border-top:1px solid var(--rule);box-shadow:none;background:transparent;}
+  .project figure.viz{margin:0 0 1.6rem;max-width:620px;}
+  .project figure.viz svg{display:block;width:100%;height:auto;font-family:var(--mono);}
+  .project figure.viz svg text{fill:var(--muted);font-size:13px;}
+  .project figure.viz svg .strong{fill:var(--ink);}
+  .project figure.viz figcaption{font-size:var(--meta);color:var(--muted);margin-top:.6rem;max-width:68ch;}
   .project h3{font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,2.6vw,1.65rem);line-height:1.3;margin:0 0 .35rem;letter-spacing:-.01em;}
   .project h3 i{font-style:italic;}
   .project .status{font-family:var(--mono);font-size:var(--meta);color:var(--muted);margin:0 0 1.4rem;}
@@ -282,6 +288,19 @@
   .facts h3{font-family:var(--mono);font-size:var(--meta);color:var(--muted);margin:0 0 .7rem;font-weight:500;}
   .facts p{margin:0 0 .5rem;font-size:var(--text);max-width:34ch;}
   .facts .sub{color:var(--muted);font-size:1rem;}
+
+  /* ---------- reading now ----------
+     Everything between the reading-now markers is written by
+     scripts/reading_now.py; edit the script, not the entries. */
+  .reading-entry h3 a{text-decoration:none;border-bottom:1px solid var(--rule);}
+  .reading-entry h3 a:hover{border-bottom-color:var(--ember);}
+  .reading-entry .shot{display:block;max-width:40rem;margin:0 0 .6rem;border:1px solid var(--rule);}
+  .reading-entry .shot img{display:block;width:100%;height:auto;}
+  .reading-empty{color:var(--muted);margin:0;}
+
+  /* ---------- things I like ---------- */
+  .likes a{color:var(--deep);text-decoration:none;border-bottom:1px solid var(--rule);}
+  .likes a:hover{border-bottom-color:var(--ember);}
 
   /* ---------- services ---------- */
   .offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 2.6rem;margin-top:.4rem;max-width:62rem;}
@@ -424,7 +443,139 @@
 <section class="wrap block" id="projects">
   <div class="head">
     <h2>Projects</h2>
-    <span class="tally">2 current</span>
+    <span class="tally">4 projects</span>
+  </div>
+
+  <div class="project">
+    <h3>AssayWatch: re-checking published PCR assays against new GenBank sequences</h3>
+    <p class="status">Released v0.3.0 &middot; 2026 &middot; MIT code, CC-BY-4.0 registry</p>
+
+    <p class="desc">A PCR or qPCR assay is designed against the sequences that exist when it is published, then used for years while GenBank fills with strains nobody screens it against. When the primers stop matching, the reaction comes back negative, and that negative looks the same whether the pathogen was absent or the primers missed it.</p>
+
+    <p class="desc">AssayWatch keeps a version-controlled registry of 218 published assays, each citing a paper whose DOI Crossref has confirmed. It screens every assay against the GenBank records of its own target and reports predicted detection by year of deposit, so a decline shows as a trend over time. Its first confirming case: scored as of September 2013, the influenza A M1 assay of Ward 2004 was flagged as declining (86.2% of 5,847 records detected), while its documented redesign by Yang 2014 stayed stable on the same records.</p>
+
+    <figure class="viz">
+      <svg viewBox="0 0 560 250" role="img" aria-labelledby="aw-title aw-desc">
+        <title id="aw-title">Predicted detection by GenBank deposit year, monkeypox virus F3L assay</title>
+        <desc id="aw-desc">Share of records the assay is predicted to detect: 99.8% of 3,445 records deposited in 2022, 99.7% of 3,132 in 2023, 72.8% of 2,099 in 2024, 60.2% of 1,887 in 2025 and 28.1% of 2,854 in 2026.</desc>
+        <g stroke="var(--rule)" stroke-width="1">
+          <line x1="60" y1="30" x2="540" y2="30"/>
+          <line x1="60" y1="70" x2="540" y2="70"/>
+          <line x1="60" y1="110" x2="540" y2="110"/>
+          <line x1="60" y1="150" x2="540" y2="150"/>
+          <line x1="60" y1="190" x2="540" y2="190" stroke="var(--muted)"/>
+        </g>
+        <g text-anchor="end">
+          <text x="52" y="34">100%</text>
+          <text x="52" y="114">50%</text>
+          <text x="52" y="194">0%</text>
+        </g>
+        <g fill="var(--mid)">
+          <rect x="80" y="30.3" width="56" height="159.7" rx="2"/>
+          <rect x="176" y="30.5" width="56" height="159.5" rx="2"/>
+          <rect x="272" y="73.5" width="56" height="116.5" rx="2" fill="var(--ember)"/>
+          <rect x="368" y="93.7" width="56" height="96.3" rx="2" fill="var(--ember)"/>
+          <rect x="464" y="145" width="56" height="45" rx="2" fill="var(--ember)"/>
+        </g>
+        <g text-anchor="middle">
+          <text class="strong" x="108" y="24">99.8%</text>
+          <text class="strong" x="204" y="24">99.7%</text>
+          <text class="strong" x="300" y="67">72.8%</text>
+          <text class="strong" x="396" y="87">60.2%</text>
+          <text class="strong" x="492" y="139">28.1%</text>
+          <text class="strong" x="108" y="210">2022</text>
+          <text class="strong" x="204" y="210">2023</text>
+          <text class="strong" x="300" y="210">2024</text>
+          <text class="strong" x="396" y="210">2025</text>
+          <text class="strong" x="492" y="210">2026</text>
+          <text x="108" y="228">n=3,445</text>
+          <text x="204" y="228">n=3,132</text>
+          <text x="300" y="228">n=2,099</text>
+          <text x="396" y="228">n=1,887</text>
+          <text x="492" y="228">n=2,854</text>
+        </g>
+      </svg>
+      <figcaption>Predicted detection by year of GenBank deposit for one assay, the monkeypox virus F3L qPCR of Huo 2022 (clades IIa and IIb), from the 10 November 2026 run. The assay matched nearly every genome deposited in 2022 and 2023, and a falling share of those deposited since. A prediction from sequence matching, not a laboratory result.</figcaption>
+    </figure>
+
+    <p class="caveat">A status is a reason to look, not a verdict. Against a 50-case development set, 4 of 10 "declining" calls were real documented failures, and all three held-out sets scored worse. Most of the scoring thresholds were set by eye. The repository documents all of this.</p>
+
+    <dl class="spec">
+      <dt>Registry</dt>
+      <dd>218 published PCR and qPCR assays for pathogens, one YAML file each; assays without a verifiable DOI wait outside it and are never screened</dd>
+      <dt>Pipeline</dt>
+      <dd>Snakemake, from registry validation through GenBank retrieval, screening and scoring to a report</dd>
+      <dt>Output</dt>
+      <dd>A dashboard per assay: detection by deposit year, where the mismatches sit on each oligo, and a per-lineage breakdown</dd>
+      <dt>Reproducibility</dt>
+      <dd>Pinned conda environment with a lock file; each release archived at Zenodo</dd>
+    </dl>
+
+    <div class="links">
+      <a href="https://batyanight.github.io/assaywatch/assays/">Browse every assay</a>
+      <a href="https://github.com/batyanight/assaywatch">Source on GitHub</a>
+      <a href="https://doi.org/10.5281/zenodo.23841793">Zenodo DOI</a>
+    </div>
+  </div>
+
+  <div class="project">
+    <h3>allometra: expected organ weights for zoo and wildlife pathology</h3>
+    <p class="status">In development &middot; 2026 &middot; not yet public</p>
+
+    <p class="desc">At necropsy, an organ weight only means something against what that organ should weigh in that species at that body mass, and for most zoo and wildlife species nobody has written that number down. allometra is building the reference: for a given species, organ and body mass, the expected weight and its range, so a heart or liver can be called heavy or light. Mammals come first (heart, liver, kidneys and spleen), from public data only.</p>
+
+    <p class="desc">The literature search is done. Of 71,084 candidate papers, 18,053 had full text that could be read, and 4,041 of those print organ weights. Extraction and curation have produced 564 records across 118 species so far, and an early Bayesian allometric model is in testing. The R package and a browser version of the same calculation come after the model passes its checks.</p>
+
+    <figure class="viz">
+      <svg viewBox="0 0 560 150" role="img" aria-labelledby="al-title al-desc">
+        <title id="al-title">allometra pipeline</title>
+        <desc id="al-desc">Five stages from left to right: search, 71,084 candidate papers, done; full-text check, 18,053 read and 4,041 printing organ weights, done; extraction and curation, 564 records across 118 species, under way; model, early version in testing; R package and web page, not started.</desc>
+        <defs>
+          <marker id="al-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--muted)"/></marker>
+        </defs>
+        <g fill="none" stroke-width="1.5">
+          <rect x="1" y="20" width="96" height="56" rx="6" stroke="var(--mid)" fill="var(--mid)" fill-opacity=".14"/>
+          <rect x="117" y="20" width="96" height="56" rx="6" stroke="var(--mid)" fill="var(--mid)" fill-opacity=".14"/>
+          <rect x="233" y="20" width="96" height="56" rx="6" stroke="var(--ember)" fill="var(--ember)" fill-opacity=".12"/>
+          <rect x="349" y="20" width="96" height="56" rx="6" stroke="var(--ember)" fill="var(--ember)" fill-opacity=".12"/>
+          <rect x="465" y="20" width="94" height="56" rx="6" stroke="var(--rule)" stroke-dasharray="4 3"/>
+        </g>
+        <g stroke="var(--muted)" stroke-width="1.2" marker-end="url(#al-arrow)">
+          <line x1="98" y1="48" x2="115" y2="48"/>
+          <line x1="214" y1="48" x2="231" y2="48"/>
+          <line x1="330" y1="48" x2="347" y2="48"/>
+          <line x1="446" y1="48" x2="463" y2="48"/>
+        </g>
+        <g text-anchor="middle">
+          <text class="strong" x="49" y="44">Search</text>
+          <text class="strong" x="165" y="44">Check</text>
+          <text class="strong" x="281" y="44">Extract,</text>
+          <text class="strong" x="281" y="60">curate</text>
+          <text class="strong" x="397" y="44">Model</text>
+          <text class="strong" x="512" y="44">R package,</text>
+          <text class="strong" x="512" y="60">web page</text>
+          <text x="49" y="98">71,084</text>
+          <text x="49" y="114">papers</text>
+          <text x="165" y="98">18,053 read</text>
+          <text x="165" y="114">4,041 print</text>
+          <text x="165" y="130">weights</text>
+          <text x="281" y="98">564 records</text>
+          <text x="281" y="114">118 species</text>
+          <text x="397" y="98">in testing</text>
+          <text x="512" y="98">not started</text>
+        </g>
+      </svg>
+      <figcaption>Where the work stands: teal is done, orange is under way, dashed grey is not started.</figcaption>
+    </figure>
+  </div>
+
+  <div class="project quiet">
+    <h3>peekabase</h3>
+    <p class="status">In development &middot; 2026 &middot; not yet public</p>
+
+    <p class="desc">Years of sequence work can sit in Geneious exports that only Geneious opens. peekabase is meant to read them without it: a converter that turns exported documents into standard files (FASTA, GFF3, Newick, AB1 traces and plain tables), with an index that records what happened to every document, and a small viewer that opens the results in a browser on the same computer.</p>
+
+    <p class="desc">The spec is written and the code is not. It is planned as plain Python with no dependencies, so the same copy runs on any machine with Python installed.</p>
   </div>
 
   <div class="project">
@@ -471,24 +622,6 @@
       <a href="https://github.com/batyanight/cdv-phylodynamics">Source on GitHub</a>
       <a href="https://doi.org/10.5281/zenodo.22182061">Zenodo DOI</a>
     </div>
-  </div>
-
-  <div class="project quiet">
-    <h3>ggbrn</h3>
-    <p class="status">In development &middot; 2026 &middot; not yet public</p>
-
-    <p class="desc">An R package that settles my <span class="code">ggplot2</span> defaults once instead of re-deriving them in every analysis script. It ships a theme, a set of discrete and continuous scales, and the palettes used across this site, so a figure drafted in a notebook and a figure dropped into a manuscript or a talk come out of the same place.</p>
-
-    <p class="desc">The palettes are the ramp from the mark at the top of this page, a cool-to-warm eight-stop sequence with a matched dark-ground variant, which makes it usable for ordered categories and continuous fills, not only for decoration.</p>
-
-    <dl class="spec">
-      <dt>Provides</dt>
-      <dd><span class="code">theme_brn()</span>, discrete and continuous scale constructors, and the palette set in both light and dark variants</dd>
-      <dt>Built on</dt>
-      <dd>ggplot2, following its extension conventions so the scales compose with the rest of the grammar rather than overriding it</dd>
-      <dt>Reproducibility</dt>
-      <dd>Version-pinned under renv, so a figure regenerates identically across machines</dd>
-    </dl>
   </div>
 </section>
 
@@ -715,6 +848,41 @@
       <h3>Digital pathology planning</h3>
       <p>For veterinary and zoo pathology services considering whole-slide imaging: workflow design, case and file organization, and what it takes to digitize and search a slide archive.</p>
       <p class="out"><b>You get</b> a written plan matched to your caseload and staff.</p>
+    </div>
+  </div>
+</section>
+
+<!-- READING NOW -->
+<section class="wrap block" id="reading">
+  <div class="head">
+    <h2>What I'm reading now</h2>
+    <span class="tally">Newest first</span>
+  </div>
+<!-- reading-now:start -->
+  <article class="pub reading-entry">
+    <p class="authors">Cowan KM, Shutler D, Herman TB, Stewart DT</p>
+    <h3><a href="https://doi.org/10.1645/ge-1566.1">Splenic Mass of Masked Shrews, Sorex cinereus, in Relation to Body Mass, Sex, Age, Day of the Year, and Bladder Nematode, Liniscus (=Capillaria) maseri, Infection</a></h3>
+    <p class="venue">Journal of Parasitology &middot; 2009 &middot; <a href="https://doi.org/10.1645/ge-1566.1">10.1645/ge-1566.1</a></p>
+  </article>
+<!-- reading-now:end -->
+</section>
+
+<!-- THINGS I LIKE -->
+<section class="wrap block" id="likes">
+  <div class="head">
+    <h2>Things I like</h2>
+    <span class="tally">Games &amp; websites</span>
+  </div>
+  <div class="facts likes">
+    <div>
+      <h3>Games</h3>
+      <p><a href="https://metazooa.com">Metazooa</a></p>
+      <p class="sub">A daily guess-the-animal game. Each guess shows where you are on the tree of life.</p>
+    </div>
+    <div>
+      <h3>Websites</h3>
+      <p><a href="https://plewis.github.io/applets/mcmc-robot">MCMC Robot</a></p>
+      <p class="sub">Paul O. Lewis's applet that shows how an MCMC sampler walks a probability landscape.</p>
     </div>
   </div>
 </section>

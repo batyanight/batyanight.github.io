@@ -1,0 +1,19 @@
+[
+  {"key": "AAAA1111", "data": {"key": "AAAA1111", "itemType": "journalArticle",
+    "title": "Primer drift in a made-up virus",
+    "creators": [{"creatorType": "author", "firstName": "Ada", "lastName": "Lovelace"},
+                 {"creatorType": "author", "firstName": "Jean-Paul", "lastName": "Sartre"},
+                 {"creatorType": "editor", "firstName": "Ed", "lastName": "Itor"}],
+    "publicationTitle": "Journal of Examples", "date": "2024-03-01",
+    "DOI": "https://doi.org/10.1000/EXAMPLE.1", "dateAdded": "2026-12-20T10:00:00Z"}},
+  {"key": "BBBB2222", "data": {"key": "BBBB2222", "itemType": "preprint",
+    "title": "A preprint with its DOI in Extra",
+    "creators": [{"creatorType": "author", "name": "The Example Consortium"}],
+    "repository": "bioRxiv", "date": "2025", "extra": "Type: article\nDOI: 10.1101/2025.01.01.000001",
+    "dateAdded": "2026-12-26T09:00:00Z"}},
+  {"key": "CCCC3333", "data": {"key": "CCCC3333", "itemType": "book",
+    "title": "A book with no DOI", "creators": [], "date": "1999",
+    "dateAdded": "2026-12-27T09:00:00Z"}},
+  {"key": "DDDD4444", "data": {"key": "DDDD4444", "itemType": "note", "note": "a note",
+    "dateAdded": "2026-12-28T09:00:00Z"}}
+]
