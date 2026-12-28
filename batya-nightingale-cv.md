@@ -61,11 +61,6 @@ Bayesian phylodynamic analysis testing whether a North American canine distemper
 - **Methods:** BEAST 2.7.7, two chains of 10⁸ states, HKY+Γ₄, uncorrelated relaxed lognormal clock, constant-size coalescent, all ESS > 500. Nine-stage Python pipeline from GenBank retrieval through metadata curation, MAFFT alignment, IQ-TREE ML phylogeny, alignment QC, clade delineation, stratified subsampling and BEAST2 XML generation, with every excluded sequence logged with a machine-readable reason. Pinned conda environment; outputs regenerate from a cached accession list. Nextstrain community build served in Auspice.
 - **Limitations:** root state unresolved, no claim made about lineage origin; symmetric trait model; single locus; sampling reflects surveillance effort rather than prevalence.
 
-### ggbrn: R package
-*2026 · in development · not yet public*
-
-A ggplot2 extension packaging a consistent figure aesthetic: `theme_brn()`, discrete and continuous scale constructors, and a cool-to-warm eight-stop palette set with a matched dark-ground variant, usable for ordered categories and continuous fills. Built to ggplot2 extension conventions so the scales compose with the grammar rather than overriding it. Version-pinned for reproducibility across machines.
-
 ---
 
 ## Research & Diagnostic Screenings
