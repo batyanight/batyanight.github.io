@@ -245,7 +245,8 @@
     padding:clamp(1.4rem,3vw,2.3rem);
     box-shadow:var(--shadow);
   }
-  .project.quiet{border-top:1px solid var(--rule);box-shadow:none;background:transparent;margin-top:1.6rem;}
+  .project + .project{margin-top:1.6rem;}
+  .project.quiet{border-top:1px solid var(--rule);box-shadow:none;background:transparent;}
   .project h3{font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,2.6vw,1.65rem);line-height:1.3;margin:0 0 .35rem;letter-spacing:-.01em;}
   .project h3 i{font-style:italic;}
   .project .status{font-family:var(--mono);font-size:var(--meta);color:var(--muted);margin:0 0 1.4rem;}
@@ -282,6 +283,19 @@
   .facts h3{font-family:var(--mono);font-size:var(--meta);color:var(--muted);margin:0 0 .7rem;font-weight:500;}
   .facts p{margin:0 0 .5rem;font-size:var(--text);max-width:34ch;}
   .facts .sub{color:var(--muted);font-size:1rem;}
+
+  /* ---------- reading now ----------
+     Everything between the reading-now markers is written by
+     scripts/reading_now.py; edit the script, not the entries. */
+  .reading-entry h3 a{text-decoration:none;border-bottom:1px solid var(--rule);}
+  .reading-entry h3 a:hover{border-bottom-color:var(--ember);}
+  .reading-entry .shot{display:block;max-width:40rem;margin:0 0 .6rem;border:1px solid var(--rule);}
+  .reading-entry .shot img{display:block;width:100%;height:auto;}
+  .reading-empty{color:var(--muted);margin:0;}
+
+  /* ---------- things I like ---------- */
+  .likes a{color:var(--deep);text-decoration:none;border-bottom:1px solid var(--rule);}
+  .likes a:hover{border-bottom-color:var(--ember);}
 
   /* ---------- services ---------- */
   .offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 2.6rem;margin-top:.4rem;max-width:62rem;}
@@ -424,7 +438,7 @@
 <section class="wrap block" id="projects">
   <div class="head">
     <h2>Projects</h2>
-    <span class="tally">2 current</span>
+    <span class="tally">3 projects</span>
   </div>
 
   <div class="project">
@@ -473,22 +487,41 @@
     </div>
   </div>
 
-  <div class="project quiet">
-    <h3>ggbrn</h3>
-    <p class="status">In development &middot; 2026 &middot; not yet public</p>
+  <div class="project">
+    <h3>AssayWatch: re-checking published PCR assays against new GenBank sequences</h3>
+    <p class="status">Released v0.3.0 &middot; 2026 &middot; MIT code, CC-BY-4.0 registry</p>
 
-    <p class="desc">An R package that settles my <span class="code">ggplot2</span> defaults once instead of re-deriving them in every analysis script. It ships a theme, a set of discrete and continuous scales, and the palettes used across this site, so a figure drafted in a notebook and a figure dropped into a manuscript or a talk come out of the same place.</p>
+    <p class="desc">A PCR or qPCR assay is designed against the sequences that exist when it is published, then used for years while GenBank fills with strains nobody screens it against. When the primers stop matching, the reaction comes back negative, and that negative looks the same whether the pathogen was absent or the primers missed it.</p>
 
-    <p class="desc">The palettes are the ramp from the mark at the top of this page, a cool-to-warm eight-stop sequence with a matched dark-ground variant, which makes it usable for ordered categories and continuous fills, not only for decoration.</p>
+    <p class="desc">AssayWatch keeps a version-controlled registry of 218 published assays, each citing a paper whose DOI Crossref has confirmed. It screens every assay against the GenBank records of its own target and reports predicted detection by year of deposit, so a decline shows as a trend over time. Its first confirming case: scored as of September 2013, the influenza A M1 assay of Ward 2004 was flagged as declining (86.2% of 5,847 records detected), while its documented redesign by Yang 2014 stayed stable on the same records.</p>
+
+    <p class="caveat">A status is a reason to look, not a verdict. Against a 50-case development set, 4 of 10 "declining" calls were real documented failures, and all three held-out sets scored worse. Most of the scoring thresholds were set by eye. The repository documents all of this.</p>
 
     <dl class="spec">
-      <dt>Provides</dt>
-      <dd><span class="code">theme_brn()</span>, discrete and continuous scale constructors, and the palette set in both light and dark variants</dd>
-      <dt>Built on</dt>
-      <dd>ggplot2, following its extension conventions so the scales compose with the rest of the grammar rather than overriding it</dd>
+      <dt>Registry</dt>
+      <dd>218 published PCR and qPCR assays for pathogens, one YAML file each; assays without a verifiable DOI wait outside it and are never screened</dd>
+      <dt>Pipeline</dt>
+      <dd>Snakemake, from registry validation through GenBank retrieval, screening and scoring to a report</dd>
+      <dt>Output</dt>
+      <dd>A dashboard per assay: detection by deposit year, where the mismatches sit on each oligo, and a per-lineage breakdown</dd>
       <dt>Reproducibility</dt>
-      <dd>Version-pinned under renv, so a figure regenerates identically across machines</dd>
+      <dd>Pinned conda environment with a lock file; each release archived at Zenodo</dd>
     </dl>
+
+    <div class="links">
+      <a href="https://batyanight.github.io/assaywatch/assays/">Browse every assay</a>
+      <a href="https://github.com/batyanight/assaywatch">Source on GitHub</a>
+      <a href="https://doi.org/10.5281/zenodo.23841793">Zenodo DOI</a>
+    </div>
+  </div>
+
+  <div class="project quiet">
+    <h3>peekabase</h3>
+    <p class="status">In development &middot; 2026 &middot; not yet public</p>
+
+    <p class="desc">Years of sequence work can sit in Geneious exports that only Geneious opens. peekabase is meant to read them without it: a converter that turns exported documents into standard files (FASTA, GFF3, Newick, AB1 traces and plain tables), with an index that records what happened to every document, and a small viewer that opens the results in a browser on the same computer.</p>
+
+    <p class="desc">The spec is written and the code is not. It is planned as plain Python with no dependencies, so the same copy runs on any machine with Python installed.</p>
   </div>
 </section>
 
@@ -715,6 +748,37 @@
       <h3>Digital pathology planning</h3>
       <p>For veterinary and zoo pathology services considering whole-slide imaging: workflow design, case and file organization, and what it takes to digitize and search a slide archive.</p>
       <p class="out"><b>You get</b> a written plan matched to your caseload and staff.</p>
+    </div>
+  </div>
+</section>
+
+<!-- READING NOW -->
+<section class="wrap block" id="reading">
+  <div class="head">
+    <h2>What I'm reading now</h2>
+    <span class="tally">Newest first</span>
+  </div>
+<!-- reading-now:start -->
+  <p class="reading-empty">Nothing listed yet.</p>
+<!-- reading-now:end -->
+</section>
+
+<!-- THINGS I LIKE -->
+<section class="wrap block" id="likes">
+  <div class="head">
+    <h2>Things I like</h2>
+    <span class="tally">Games &amp; websites</span>
+  </div>
+  <div class="facts likes">
+    <div>
+      <h3>Games</h3>
+      <p><a href="https://metazooa.com">Metazooa</a></p>
+      <p class="sub">A daily guess-the-animal game. Each guess shows where you are on the tree of life.</p>
+    </div>
+    <div>
+      <h3>Websites</h3>
+      <p><a href="https://plewis.github.io/applets/mcmc-robot">MCMC Robot</a></p>
+      <p class="sub">Paul O. Lewis's applet that shows how an MCMC sampler walks a probability landscape.</p>
     </div>
   </div>
 </section>
